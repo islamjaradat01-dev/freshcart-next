@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-gray-800 antialiased;
+  }
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-green-600 text-white hover:bg-green-700;
+  }
+  .btn-outline {
+    @apply btn border border-green-600 text-green-700 hover:bg-green-50;
+  }
+  .btn-ghost {
+    @apply btn border border-gray-200 bg-white text-gray-700 hover:bg-gray-50;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600;
+  }
+  .input {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 transition focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-100;
+  }
+  .input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-gray-700;
+  }
+  .field-error {
+    @apply mt-1 text-xs text-red-500;
+  }
+  .card {
+    @apply rounded-xl border border-gray-100 bg-white shadow-sm;
+  }
+}
+
+/* Swiper theme */
+:root {
+  --swiper-navigation-color: #16a34a;
+  --swiper-navigation-size: 28px;
+}
+.swiper-pagination-bullet-active {
+  background: #16a34a !important;
+}
+.hero-swiper {
+  --swiper-navigation-color: #fff;
+}
+.hero-swiper .swiper-pagination-bullet {
+  background: #fff;
+  opacity: 0.6;
+}
+.hero-swiper .swiper-pagination-bullet-active {
+  background: #fff !important;
+  opacity: 1;
+  width: 24px;
+  border-radius: 9999px;
+}
+@media (max-width: 767px) {
+  .hero-swiper .swiper-button-prev,
+  .hero-swiper .swiper-button-next {
+    display: none;
+  }
+}
